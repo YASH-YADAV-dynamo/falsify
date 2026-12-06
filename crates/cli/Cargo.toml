@@ -1,0 +1,24 @@
+[package]
+name = "falsify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "falsify"
+path = "src/main.rs"
+
+[dependencies]
+falsify-core = { workspace = true }
+falsify-data = { workspace = true }
+falsify-backtest = { workspace = true }
+falsify-stats = { workspace = true }
+falsify-llm = { workspace = true }
+falsify-strategies = { workspace = true }
+falsify-predict = { workspace = true }
+clap = { workspace = true }
+indicatif = { workspace = true }
+console = "0.15"
+dotenvy = { workspace = true }
+rust_decimal = { workspace = true }
+chrono = { workspace = true }
