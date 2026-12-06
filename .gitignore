@@ -1,0 +1,29 @@
+# build output
+/target
+**/*.rs.bk
+
+# secrets: never commit keys; .env.example is the template
+.env
+.env.*
+!.env.example
+
+# local data: candle cache, journal, downloaded models
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+/.falsify/
+/models/
+*.gguf
+
+# local helpers
+scripts/keep-awake.stop
+*.log
+*.local.csv
+
+# editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/
