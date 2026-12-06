@@ -1,0 +1,43 @@
+# OPTIONAL: runs `falsify review` against a local llama.cpp model inside CI.
+# Manual trigger only. It downloads a multi-GB model on every run (a few GB of disk and
+# several minutes), so most users will not need it.
+name: local-model-review
+on:
+  workflow_dispatch:
+    inputs:
+      model_repo:
+        description: Hugging Face GGUF repo
+        default: Qwen/Qwen2.5-Coder-7B-Instruct-GGUF
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start llama.cpp server
+        run: |
+          mkdir -p models
+          docker run -d --name llm -p 8080:8080 -v "$PWD/models:/root/.cache" \
+            ghcr.io/ggml-org/llama.cpp:server \
+            -hf "${{ inputs.model_repo }}" --host 0.0.0.0 --port 8080
+      - name: Wait for /health
+        run: |
+          for i in $(seq 1 120); do
+            curl -sf http://127.0.0.1:8080/health && exit 0
+            sleep 10
+          done
+          docker logs llm
+          exit 1
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release
+      - name: Review sma_cross
+        env:
+          LOCAL_BASE_URL: http://127.0.0.1:8080/v1
+          LOCAL_MODEL: local
+          LLM_ORDER: local
+        run: ./target/release/falsify review sma_cross BTCUSDT | tee review.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review
+          path: review.txt
