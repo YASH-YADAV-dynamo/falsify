@@ -1,5 +1,6 @@
 mod backtest;
 mod cache;
+mod idea;
 mod import;
 mod init;
 mod new;
@@ -32,6 +33,8 @@ enum Command {
     Strategies,
     /// Create a new strategy file from the template
     New(new::Args),
+    /// Talk through an idea with AI in your language and save it to ideas/
+    Idea(idea::Args),
     /// Turn a written idea (markdown) into a strategy file with AI
     Import(import::Args),
     /// Ask AI to critique a strategy and its backtest
@@ -53,6 +56,7 @@ pub fn run(cli: Cli) -> Res<()> {
         Some(Command::Backtest(a)) => backtest::run(a),
         Some(Command::Strategies) => strategies::run(),
         Some(Command::New(a)) => new::run(a),
+        Some(Command::Idea(a)) => idea::run(a),
         Some(Command::Import(a)) => import::run(a),
         Some(Command::Review(a)) => review::run(a),
         Some(Command::Predict(a)) => predict::run(a),
@@ -63,7 +67,14 @@ pub fn run(cli: Cli) -> Res<()> {
 fn guide() {
     mascot::banner();
     println!();
-    let groups: [(&str, &[(&str, &str)]); 3] = [
+    let groups: [(&str, &[(&str, &str)]); 4] = [
+        (
+            "shape an idea",
+            &[
+                ("falsify idea", "talk it through in your language, a quant critiques it"),
+                ("falsify import ideas/x.md", "AI writes a strategy from a saved idea"),
+            ],
+        ),
         (
             "start",
             &[
@@ -78,7 +89,6 @@ fn guide() {
                 ("falsify strategies", "list what you can test"),
                 ("falsify backtest sma_cross BTCUSDT", "test one, holdout sealed"),
                 ("falsify new my_idea", "start a strategy from the template"),
-                ("falsify import idea.md", "AI writes a strategy from your idea"),
                 ("falsify review sma_cross", "AI critique of a strategy"),
             ],
         ),

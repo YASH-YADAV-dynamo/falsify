@@ -1,9 +1,11 @@
 //! One interface over Anthropic, OpenAI, DeepSeek and a local OpenAI-compatible server.
 //! PUBLIC API IS A CONTRACT: fill in bodies; do not change signatures.
 
+mod idea;
 mod prompts;
 mod provider;
 
+pub use idea::{Msg, idea_finalize, idea_step};
 use falsify_core::{Error, Result};
 use provider::{CallError, Env, ErrorKind, HttpProvider, Provider, specs_from_env};
 use std::collections::HashSet;

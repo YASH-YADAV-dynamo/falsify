@@ -56,6 +56,14 @@ falsify backtest sma_cross BTCUSDT --final   # look at the holdout, once
 - **recent sharpe** (`--half-life-days 90`): weights recent days more. A strategy that worked two years ago and not lately shows up here.
 - **Notes**: classic mistakes it spotted in this run. `--learn` explains each and how to fix it.
 
+## Shape an idea with AI
+
+```
+falsify idea
+```
+
+Describe the idea in your own language. A skeptical quant critiques each answer and asks one follow-up at a time. Type `skip` and it decides that answer itself (and says what it chose), `save` writes `ideas/<name>.md`, `quit` leaves. Then `falsify import ideas/<name>.md` turns it into a strategy file. Needs an AI key or a local model (see AI below).
+
 ## Write a strategy
 
 Copy the template, or generate one:
